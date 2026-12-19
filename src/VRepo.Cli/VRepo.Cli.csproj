@@ -11,10 +11,18 @@
     </RuntimeIdentifiers>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <ContainerFamily>resolute-chiseled</ContainerFamily>
+
+    <!-- Pin the base image to the runtime bundled with the SDK in global.json, so they are updated together -->
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/runtime-deps:$(BundledNETCoreAppPackageVersion)-$(ContainerFamily)</ContainerBaseImage>
+
+    <!-- The release workflow requires OCI images, as it uses ORAS to create a multi-platform OCI image index -->
+    <ContainerImageFormat>OCI</ContainerImageFormat>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="DotMake.CommandLine" />
-    <!-- TODO Delete once .NET 11 reaches GA status -->
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" />

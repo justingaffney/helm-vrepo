@@ -172,7 +172,7 @@ jobs:
       - name: '[.NET] Install SDK'
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
-          dotnet-version: 11.0.100-preview.7.26381.103
+          global-json-file: global.json
 
       - name: '[.NET] Restore Solution'
         run: dotnet restore -p:PublishReadyToRun=true
@@ -225,7 +225,7 @@ jobs:
 
             Write-Host "Building executable:"
             dotnet publish $env:PROJECT_FILE_PATH -c Release --no-restore -r $runtimeIdentifier `
-              --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true -p:PublishReadyToRun=false `
+              --self-contained true -p:PublishSingleFile=true -p:PublishReadyToRun=false `
               -p:DebugSymbols=false -p:DebugType=None `
               -o $buildDirectoryPath
 
@@ -269,11 +269,9 @@ jobs:
             $buildDirectoryPath = Join-Path $env:GITHUB_WORKSPACE $env:RELEASE_BUILD_DIRECTORY_PATH $platformName $env:BUILD_OCI_IMAGES_DIRECTORY_NAME
             $ociLayoutArchiveFilePath = Join-Path $buildDirectoryPath "${env:APPLICATION_NAME}.tar.gz"
             dotnet publish $env:PROJECT_FILE_PATH -c Release --no-restore -r $runtimeIdentifier `
-              --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=true -p:PublishReadyToRun=false `
-              -p:ContainerBaseImage=mcr.microsoft.com/dotnet/runtime-deps:11.0.0-preview.7 `
+              --self-contained true -p:PublishSingleFile=true -p:PublishReadyToRun=false `
               -p:DebugSymbols=false -p:DebugType=None `
               -t:PublishContainer `
-              -p:ContainerImageFormat=OCI `
               -p:ContainerArchiveOutputPath=`"${ociLayoutArchiveFilePath}`" `
               -p:ContainerGenerateLabels=true `
               -p:ContainerTitle=`"${env:OCI_IMAGE_ANNOTATIONS_TITLE}`" `
@@ -458,7 +456,7 @@ jobs:
             Move-Item -Path $defaultPluginPackageFilePath -Destination $pluginPackageFilePath
 
             # Create provenance file manually.
-            # 
+            #
             # Helm is not able to read "GNU dummy key", so built-in provenance
             # file creation and signing fails. It needs to be done manually.
             Write-Host "Signing plugin:"

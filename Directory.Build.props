@@ -6,11 +6,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <PropertyGroup Label="C#">
-    <!--<LangVersion>15</LangVersion>-->
-    <LangVersion>preview</LangVersion>
-  </PropertyGroup>
-
   <PropertyGroup Label="Analysis">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

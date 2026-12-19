@@ -34,7 +34,7 @@ jobs:
       - name: '[.NET] Install SDK'
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
-          dotnet-version: 11.0.100-preview.7.26381.103
+          global-json-file: global.json
 
       - name: '[.NET] Restore'
         run: dotnet restore

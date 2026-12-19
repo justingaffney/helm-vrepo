@@ -9,12 +9,16 @@ updates:
         patterns:
           - "*"
 
-  # TODO Uncomment once .NET 11 reaches GA status
-  #- package-ecosystem: nuget
-  #  directory: /
-  #  schedule:
-  #    interval: weekly
-  #  groups:
-  #    dotnet:
-  #      patterns:
-  #        - "*"
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dotnet:
+        patterns:
+          - "*"
